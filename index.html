@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuaderno del Estudiante: Los Tiempos del Pasado en Español</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Patrick+Hand&family=Roboto+Mono:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background: #f5f5dc url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4c5b0' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .notebook {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .notebook::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 40px;
+            width: 2px;
+            height: 100%;
+            background: #ff6b6b;
+            opacity: 0.3;
+        }
+        
+        .spiral {
+            position: fixed;
+            left: calc(50% - 450px);
+            top: 0;
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(90deg, #333 0%, #555 50%, #333 100%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+        }
+        
+        .spiral-ring {
+            width: 40px;
+            height: 20px;
+            background: linear-gradient(180deg, #silver 0%, #ddd 50%, #999 100%);
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            border: 2px solid #666;
+        }
+        
+        .content {
+            margin-left: 60px;
+            padding: 40px;
+            background-image: linear-gradient(#e1e1e1 1px, transparent 1px);
+            background-size: 100% 32px;
+            line-height: 32px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px double #e74c3c;
+            position: relative;
+        }
+        
+        header::after {
+            content: '📚';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 0 10px;
+            font-size: 24px;
+        }
+        
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 3em;
+            color: #e74c3c;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            transform: rotate(-2deg);
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+            background: rgba(255,255,255,0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 5px solid #3498db;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section::before {
+            content: attr(data-emoji);
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 60px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+        
+        h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 2em;
+            color: #2980b9;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5em;
+            color: #e67e22;
+            margin: 20px 0 10px 0;
+            border-bottom: 2px dashed #f39c12;
+            display: inline-block;
+        }
+        
+        .grammar-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border: 2px solid #f39c12;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            position: relative;
+            box-shadow: 3px 3px 0 rgba(243, 156, 18, 0.2);
+        }
+        
+        .grammar-box::before {
+            content: '📝';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: white;
+            padding: 5px;
+            font-size: 20px;
+            border-radius: 50%;
+            border: 2px solid #f39c12;
+        }
+        
+        .french-text {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: #5d4e37;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .spanish-example {
+            background: #e8f6f3;
+            border-left: 4px solid #1abc9c;
+            padding: 10px 15px;
+            margin: 10px 0;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.95em;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .exercise-box {
+            background: #f8f9fa;
+            border: 2px solid #6c5ce7;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(108, 92, 231, 0.1);
+        }
+        
+        .exercise-title {
+            background: #6c5ce7;
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.3em;
+        }
+        
+        .question {
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+        
+        .question:hover {
+            transform: translateX(5px);
+            box-shadow: -3px 3px 0 rgba(108, 92, 231, 0.2);
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .option {
+            background: #dfe6e9;
+            padding: 5px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            background: #74b9ff;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .fill-blank {
+            border-bottom: 2px solid #e74c3c;
+            min-width: 100px;
+            display: inline-block;
+            text-align: center;
+            margin: 0 5px;
+            font-family: 'Roboto Mono', monospace;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .matching-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #00b894;
+            cursor: move;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .matching-item:hover {
+            background: #00b894;
+            color: white;
+            transform: rotate(2deg);
+        }
+        
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .vocab-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-family: 'Caveat', cursive;
+            font-size: 1.3em;
+        }
+        
+        .vocab-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .vocab-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .vocab-table tr:hover {
+            background: #e3f2fd;
+            transform: scale(1.02);
+            transition: all 0.2s;
+        }
+        
+        .text-box {
+            background: #fff3e0;
+            border: 2px solid #ff9800;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            position: relative;
+        }
+        
+        .text-box::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 60px;
+            color: #ff9800;
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+        
+        .comprehension-questions {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .test-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border: 3px solid #e17055;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+        
+        .test-header {
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 2.5em;
+            color: #d63031;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2d3436;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.2em;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 50;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .correction {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 88%;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+        
+        .verb-conjugation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .verb-card {
+            background: white;
+            border: 2px solid #e74c3c;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .verb-card:hover {
+            transform: translateY(-5px) rotate(2deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .verb-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5em;
+            color: #e74c3c;
+            border-bottom: 2px dashed #e74c3c;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 3px double #bdc3c7;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        @media print {
+            .spiral, .timer, .btn { display: none; }
+            .content { margin-left: 0; }
+            .section { break-inside: avoid; }
+        }
+        
+        @media (max-width: 768px) {
+            .content { margin-left: 0; padding: 20px; }
+            .spiral { display: none; }
+            .matching-container { grid-template-columns: 1fr; }
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12, #f1c40f, #2ecc71);
+            z-index: 1000;
+            transition: width 0.3s;
+        }
+        
+        .sticky-note {
+            position: absolute;
+            background: #fff740;
+            padding: 20px;
+            transform: rotate(3deg);
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            max-width: 200px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.1em;
+            color: #333;
+        }
+        
+        .sticky-note::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 20px;
+            background: rgba(0,0,0,0.1);
+            filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="spiral">
+        <div class="spiral-ring"></div>
+        <div class="spiral-ring"></div>
+        <div class="spiral-ring"></div>
+        <div class="spiral-ring"></div>
+        <div class="spiral-ring"></div>
+        <div class="spiral-ring"></div>
+        <div class="spiral-ring"></div>
+        <div class="spiral-ring"></div>
+        <div class="spiral-ring"></div>
+        <div class="spiral-ring"></div>
+    </div>
+    
+    <div class="timer" id="timer">30:00</div>
+    
+    <div class="notebook">
+        <div class="content">
+            <header>
+                <h1>📖 Cuaderno del Estudiante</h1>
+                <p class="subtitle">Los Tiempos del Pasado en Español</p>
+                <p style="margin-top: 10px; color: #7f8c8d; font-size: 0.9em;">Cahier de l'élève : Les temps du passé en espagnol</p>
+            </header>
+
+            <!-- INTRODUCCIÓN -->
+            <div class="section" data-emoji="📚">
+                <h2><span>🎯</span> Introduction / Introduction</h2>
+                <div class="grammar-box">
+                    <p class="french-text">
+                        Bienvenue dans ce cahier d'apprentissage consacré aux temps du passé en espagnol. 
+                        Vous allez découvrir les différentes manières d'exprimer l'antériorité en espagnol : 
+                        le <strong>prétérit indefinido</strong> (passé simple), l'<strong>imparfait</strong>, 
+                        le <strong>plus-que-parfait</strong> et le <strong>prétérit parfait</strong>. 
+                        Chaque temps a une valeur temporelle et aspectuelle spécifique qu'il est essentiel de maîtriser 
+                        pour s'exprimer avec précision.
+                    </p>
+                </div>
+                <p style="margin-top: 15px; text-align: center; font-size: 1.1em; color: #e74c3c;">
+                    ✨ ¡Comencemos este viaje al pasado! ✨
+                </p>
+            </div>
+
+            <!-- CAPÍTULO 1: PRETÉRITO INDEFINIDO -->
+            <div class="section" data-emoji="⏰">
+                <h2><span>1️⃣</span> Le Prétérit Indefinido (Pretérito Indefinido)</h2>
+                
+                <div class="grammar-box">
+                    <h3>🎓 Règle grammaticale</h3>
+                    <p class="french-text">
+                        Le <strong>prétérit indefinido</strong> (ou passé simple) sert à exprimer des actions 
+                        <span class="highlight">ponctuelles et accomplies</span> dans le passé. Il situe l'action 
+                        à un moment précis et indique que celle-ci est totalement terminée. On l'utilise pour 
+                        raconter des événements historiques, des faits passés ou des actions successives.
+                        <br><br>
+                        <em>Formation :</em> Racine + terminaisons (-é, -aste, -ó, -amos, -asteis, -aron pour les verbes en -AR)
+                    </p>
+                </div>
+
+                <div class="verb-conjugation">
+                    <div class="verb-card">
+                        <div class="verb-title">Hablar (parler)</div>
+                        <p>habl<span style="color:#e74c3c">é</span></p>
+                        <p>habl<span style="color:#e74c3c">aste</span></p>
+                        <p>habl<span style="color:#e74c3c">ó</span></p>
+                        <p>habl<span style="color:#e74c3c">amos</span></p>
+                        <p>habl<span style="color:#e74c3c">asteis</span></p>
+                        <p>habl<span style="color:#e74c3c">aron</span></p>
+                    </div>
+                    <div class="verb-card">
+                        <div class="verb-title">Comer (manger)</div>
+                        <p>com<span style="color:#e74c3c">í</span></p>
+                        <p>com<span style="color:#e74c3c">iste</span></p>
+                        <p>com<span style="color:#e74c3c">ió</span></p>
+                        <p>com<span style="color:#e74c3c">imos</span></p>
+                        <p>com<span style="color:#e74c3c">isteis</span></p>
+                        <p>com<span style="color:#e74c3c">ieron</span></p>
+                    </div>
+                    <div class="verb-card">
+                        <div class="verb-title">Vivir (vivre)</div>
+                        <p>viv<span style="color:#e74c3c">í</span></p>
+                        <p>viv<span style="color:#e74c3c">iste</span></p>
+                        <p>viv<span style="color:#e74c3c">ió</span></p>
+                        <p>viv<span style="color:#e74c3c">imos</span></p>
+                        <p>viv<span style="color:#e74c3c">isteis</span></p>
+                        <p>viv<span style="color:#e74c3c">ieron</span></p>
+                    </div>
+                </div>
+
+                <div class="spanish-example">
+                    <strong>Ejemplos :</strong><br>
+                    • Ayer <em>comí</em> paella con mi familia. (Hier, j'ai mangé de la paella avec ma famille.)<br>
+                    • El año pasado <em>viajamos</em> a México. (L'année dernière, nous avons voyagé au Mexique.)<br>
+                    • Napoleón <em>murió</em> en 1821. (Napoléon est mort en 1821.)
+                </div>
+
+                <div class="exercise-box">
+                    <div class="exercise-title">Ejercicio 1: Selección múltiple</div>
+                    <p><em>Choisissez la forme correcte du prétérit indefinido :</em></p>
+                    
+                    <div class="question">
+                        1. El mes pasado (yo) <span class="fill-blank" id="q1">_____</span> a Barcelona.
+                        <div class="options">
+                            <span class="option" onclick="selectOption(this, 'q1', 'viajé', true)">viajé</span>
+                            <span class="option" onclick="selectOption(this, 'q1', 'viajaba', false)">viajaba</span>
+                            <span class="option" onclick="selectOption(this, 'q1', 'viajo', false)">viajo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        2. María y Juan <span class="fill-blank" id="q2">_____</span> la película anoche.
+                        <div class="options">
+                            <span class="option" onclick="selectOption(this, 'q2', 'vieron', true)">vieron</span>
+                            <span class="option" onclick="selectOption(this, 'q2', 'veían', false)">veían</span>
+                            <span class="option" onclick="selectOption(this, 'q2', 'ven', false)">ven</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        3. ¿<span class="fill-blank" id="q3">_____</span> tú el correo electrónico ayer?
+                        <div class="options">
+                            <span class="option" onclick="selectOption(this, 'q3', 'Enviaste', true)">Enviaste</span>
+                            <span class="option" onclick="selectOption(this, 'q3', 'Enviabas', false)">Enviabas</span>
+                            <span class="option" onclick="selectOption(this, 'q3', 'Enviarás', false)">Enviarás</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" onclick="showCorrection('corr1')">Ver corrección</button>
+                    <div id="corr1" class="correction">
+                        <strong>Corrección:</strong><br>
+                        1. viajé (action ponctuelle terminée)<br>
+                        2. vieron (action accomplie dans le passé)<br>
+                        3. Enviaste (question sur une action passée précise)
+                    </div>
+                </div>
+
+                <div class="exercise-box">
+                    <div class="exercise-title">Ejercicio 2: Completar con el pretérito indefinido</div>
+                    <p><em>Conjuguez les verbes entre parenthèses au prétérit indefinido :</em></p>
+                    
+                    <div class="text-box">
+                        El verano pasado, mi familia y yo <span class="fill-blank" contenteditable="true">(ir)</span> a la costa mediterránea. 
+                        Nosotros <span class="fill-blank" contenteditable="true">(pasar)</span> dos semanas maravillosas en Valencia. 
+                        Mi hermana <span class="fill-blank" contenteditable="true">(aprender)</span> a hacer paella y yo 
+                        <span class="fill-blank" contenteditable="true">(nadar)</span> en el mar todos los días. 
+                        Un día, nosotros <span class="fill-blank" contenteditable="true">(visitar)</span> la Ciudad de las Artes y las Ciencias. 
+                        Aquel viaje <span class="fill-blank" contenteditable="true">(ser)</span> inolvidable.
+                    </div>
+                    
+                    <button class="btn" onclick="showCorrection('corr2')">Ver corrección</button>
+                    <div id="corr2" class="correction">
+                        fuimos, pasamos, aprendió, nadé, visitamos, fue
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAPÍTULO 2: IMPERFECTO -->
+            <div class="section" data-emoji="🔄">
+                <h2><span>2️⃣</span> L'Imparfait (Pretérito Imperfecto)</h2>
+                
+                <div class="grammar-box">
+                    <h3>🎓 Règle grammaticale</h3>
+                    <p class="french-text">
+                        L'<strong>imparfait</strong> exprime des actions <span class="highlight">habituelles, en cours ou répétées</span> 
+                        dans le passé. Il décrit des situations, des états ou des actions sans fin définie. C'est le temps 
+                        de la description, du contexte et de l'habitude dans le passé.
+                        <br><br>
+                        <em>Formation :</em> Racine + terminaisons (-aba, -abas, -aba, -ábamos, -abais, -aban pour les verbes en -AR)
+                    </p>
+                </div>
+
+                <div class="verb-conjugation">
+                    <div class="verb-card">
+                        <div class="verb-title">Trabajar (travailler)</div>
+                        <p>trabaj<span style="color:#3498db">aba</span></p>
+                        <p>trabaj<span style="color:#3498db">abas</span></p>
+                        <p>trabaj<span style="color:#3498db">aba</span></p>
+                        <p>trabaj<span style="color:#3498db">ábamos</span></p>
+                        <p>trabaj<span style="color:#3498db">abais</span></p>
+                        <p>trabaj<span style="color:#3498db">aban</span></p>
+                    </div>
+                    <div class="verb-card">
+                        <div class="verb-title">Comer (manger)</div>
+                        <p>com<span style="color:#3498db">ía</span></p>
+                        <p>com<span style="color:#3498db">ías</span></p>
+                        <p>com<span style="color:#3498db">ía</span></p>
+                        <p>com<span style="color:#3498db">íamos</span></p>
+                        <p>com<span style="color:#3498db">íais</span></p>
+                        <p>com<span style="color:#3498db">ían</span></p>
+                    </div>
+                </div>
+
+                <div class="spanish-example">
+                    <strong>Emplois caractéristiques :</strong><br>
+                    • <em>Description :</em> El cielo <span style="color:#3498db">estaba</span> gris y <span style="color:#3498db">llovía</span>.<br>
+                    • <em>Habitude :</em> De niño, <span style="color:#3498db">jugaba</span> en el parque todos los días.<br>
+                    • <em>Action en cours :</em> Mientras <span style="color:#3498db">leía</span>, sonó el teléfono.
+                </div>
+
+                <div class="exercise-box">
+                    <div class="exercise-title">Ejercicio 3: Pretérito vs. Imperfecto</div>
+                    <p><em>Complétez avec le temps approprié (prétérit indefinido ou imparfait) :</em></p>
+                    
+                    <div class="text-box">
+                        Cuando <span class="fill-blank" contenteditable="true">(ser)</span> niño, 
+                        <span class="fill-blank" contenteditable="true">(vivir)</span> en un pueblo pequeño. 
+                        Todos los días <span class="fill-blank" contenteditable="true">(levantarse)</span> temprano 
+                        y <span class="fill-blank" contenteditable="true">(ir)</span> a la escuela a pie. 
+                        Un día, mientras <span class="fill-blank" contenteditable="true">(caminar)</span> por el bosque, 
+                        <span class="fill-blank" contenteditable="true">(ver)</span> un ciervo. 
+                        El animal <span class="fill-blank" contenteditable="true">(mirar)</span> fijamente 
+                        y luego <span class="fill-blank" contenteditable="true">(correr)</span> hacia los árboles.
+                    </div>
+                    
+                    <button class="btn" onclick="showCorrection('corr3')">Ver corrección</button>
+                    <div id="corr3" class="correction">
+                        era, vivía, me levantaba, iba, caminaba, vi, miró, corrió<br>
+                        <em>Note : L'imparfait pour le contexte et les habitudes, le prétérit pour les actions ponctuelles.</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAPÍTULO 3: PLUS-QUE-PARFAIT -->
+            <div class="section" data-emoji="⏮️">
+                <h2><span>3️⃣</span> Le Plus-que-parfait (Pretérito Pluscuamperfecto)</h2>
+                
+                <div class="grammar-box">
+                    <h3>🎓 Règle grammaticale</h3>
+                    <p class="french-text">
+                        Le <strong>plus-que-parfait</strong> exprime une action <span class="highlight">antérieure à une autre action passée</span>. 
+                        C'est le "passé du passé". Il se forme avec l'imparfait de l'auxiliaire <em>haber</em> + le participe passé.
+                        <br><br>
+                        <em>Formation :</em> había + participio (-ado pour -AR, -ido pour -ER/-IR)
+                    </p>
+                </div>
+
+                <div class="spanish-example">
+                    <strong>Structure :</strong><br>
+                    • Yo <em>había terminado</em> cuando tú llegaste. (J'avais terminé quand tu es arrivé.)<br>
+                    • Ellos ya <em>habían comido</em> antes de la fiesta. (Ils avaient déjà mangé avant la fête.)<br>
+                    • ¿<em>Habías estudiado</em> español antes de este curso?
+                </div>
+
+                <div class="exercise-box">
+                    <div class="exercise-title">Ejercicio 4: Transformación</div>
+                    <p><em>Transformez ces phrases au plus-que-parfait :</em></p>
+                    
+                    <div class="question">
+                        1. Terminé el trabajo → Cuando llegó el jefe, yo <span class="fill-blank" contenteditable="true">_____</span>.
+                    </div>
+                    <div class="question">
+                        2. Vimos esa película → <span class="fill-blank" contenteditable="true">_____</span> antes del estreno oficial.
+                    </div>
+                    <div class="question">
+                        3. Ellos no estudiaron → <span class="fill-blank" contenteditable="true">_____</span> para el examen, por eso suspendieron.
+                    </div>
+                    
+                    <button class="btn" onclick="showCorrection('corr4')">Ver corrección</button>
+                    <div id="corr4" class="correction">
+                        1. ya había terminado el trabajo<br>
+                        2. Nosotros ya habíamos visto esa película<br>
+                        3. Ellos no habían estudiado
+                    </div>
+                </div>
+            </div>
+
+            <!-- VOCABULARIO -->
+            <div class="section" data-emoji="📖">
+                <h2><span>🗣️</span> Vocabulario Español-Francés</h2>
+                
+                <table class="vocab-table">
+                    <thead>
+                        <tr>
+                            <th>Español 🇪🇸</th>
+                            <th>Français 🇫🇷</th>
+                            <th>Exemple</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Antaño</strong></td>
+                            <td>Autrefois, jadis</td>
+                            <td><em>En tiempos antaños...</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recientemente</strong></td>
+                            <td>Récemment</td>
+                            <td><em>Ha llegado recientemente.</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Previamente</strong></td>
+                            <td>Préalablement, auparavant</td>
+                            <td><em>Previamente habíamos acordado...</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Desde entonces</strong></td>
+                            <td>Depuis lors</td>
+                            <td><em>Desde entonces no lo he visto.</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>En aquel entonces</strong></td>
+                            <td>À cette époque-là</td>
+                            <td><em>En aquel entonces éramos jóvenes.</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hace poco</strong></td>
+                            <td>Il y a peu (de temps)</td>
+                            <td><em>Lo vi hace poco.</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>La coyuntura</strong></td>
+                            <td>La conjoncture, le contexte</td>
+                            <td><em>En aquella coyuntura histórica...</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>El devenir</strong></td>
+                            <td>L'avenir, le devenir</td>
+                            <td><em>El devenir de los acontecimientos...</em></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="exercise-box">
+                    <div class="exercise-title">Ejercicio 5: Asociación</div>
+                    <p><em>Reliez les expressions temporelles à leur traduction :</em></p>
+                    
+                    <div class="matching-container">
+                        <div class="matching-item" draggable="true" ondragstart="drag(event)" id="m1">Hace dos días</div>
+                        <div class="matching-item" ondrop="drop(event)" ondragover="allowDrop(event)" data-match="Il y a deux jours">?</div>
+                        
+                        <div class="matching-item" draggable="true" ondragstart="drag(event)" id="m2">Actualmente</div>
+                        <div class="matching-item" ondrop="drop(event)" ondragover="allowDrop(event)" data-match="Actuellement">?</div>
+                        
+                        <div class="matching-item" draggable="true" ondragstart="drag(event)" id="m3">Previamente</div>
+                        <div class="matching-item" ondrop="drop(event)" ondragover="allowDrop(event)" data-match="Préalablement">?</div>
+                        
+                        <div class="matching-item" draggable="true" ondragstart="drag(event)" id="m4">En adelante</div>
+                        <div class="matching-item" ondrop="drop(event)" ondragover="allowDrop(event)" data-match="Dorénavant">?</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEXTO Y COMPRENSIÓN -->
+            <div class="section" data-emoji="📄">
+                <h2><span>📖</span> Texto y Comprensión</h2>
+                
+                <div class="text-box">
+                    <h3 style="text-align: center; border: none; color: #d35400;">La última aventura de don Quijote</h3>
+                    <p style="margin-top: 20px;">
+                        En un pueblo de la Mancha, de cuyo nombre no quiero acordarme, <span class="highlight">vivía</span> 
+                        hace no muchos años un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. 
+                        Este hombre, que <span class="highlight">tenía</span> cerca de cincuenta años, <span class="highlight">pasaba</span> 
+                        las noches leyendo libros de caballerías hasta muy tarde.
+                    </p>
+                    <p>
+                        Un día, <span class="highlight">decidió</span> convertirse en caballero andante. 
+                        <span class="highlight">Tomó</span> su vieja armadura, <span class="highlight">montó</span> en su caballo Rocinante 
+                        y <span class="highlight">salió</span> al campo buscando aventuras. En una venta que <span class="highlight">parecía</span> 
+                        un castillo a sus ojos, <span class="highlight">fue</span> nombrado caballero por el ventero.
+                    </p>
+                    <p>
+                        Durante semanas, <span class="highlight">recorrió</span> los caminos de España enfrentándose a molinos que 
+                        <span class="highlight">creía</span> gigantes y a rebaños que <span class="highlight">confundía</span> con ejércitos. 
+                        Su fiel escudero, Sancho Panza, que <span class="highlight">había dejado</span> a su familia para seguirlo, 
+                        <span class="highlight">intentaba</span> convencerlo de que aquellos no eran enemigos reales, pero don Quijote 
+                        nunca <span class="highlight">escuchaba</span> sus consejos.
+                    </p>
+                </div>
+
+                <div class="comprehension-questions">
+                    <h3>Preguntas de comprensión :</h3>
+                    
+                    <div class="question">
+                        1. ¿Por qué el narrador no menciona el nombre del pueblo?
+                        <div class="options">
+                            <span class="option" onclick="checkComprension(this, false)">Porque es un pueblo muy famoso</span>
+                            <span class="option" onclick="checkComprension(this, true)">Porque no quiere acordarse de él</span>
+                            <span class="option" onclick="checkComprension(this, false)">Porque es un secreto</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        2. ¿Cuántos años tenía aproximadamente el hidalgo?
+                        <div class="options">
+                            <span class="option" onclick="checkComprension(this, false)">Treinta años</span>
+                            <span class="option" onclick="checkComprension(this, true)">Cincuenta años</span>
+                            <span class="option" onclick="checkComprension(this, false)">Setenta años</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        3. ¿Qué tiempo verbal predomina en la primera parte del texto y por qué?
+                        <div style="margin-top: 10px; background: white; padding: 10px; border-radius: 5px;">
+                            <textarea style="width: 100%; border: 1px solid #ddd; padding: 10px; border-radius: 5px; font-family: inherit;" rows="3" placeholder="Escribe tu respuesta aquí..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        4. Identifique tres acciones puntuales (prétérit indefinido) y tres descripciones (imparfait) en el texto.
+                        <div style="margin-top: 10px; background: white; padding: 10px; border-radius: 5px;">
+                            <textarea style="width: 100%; border: 1px solid #ddd; padding: 10px; border-radius: 5px; font-family: inherit;" rows="4" placeholder="Acciones puntuales:... Descripciones:..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEST FINAL -->
+            <div class="test-section" id="testFinal">
+                <div class="test-header">🎓 Test Final</div>
+                <p style="text-align: center; margin-bottom: 20px; font-size: 1.1em;">
+                    Évaluez vos connaissances sur les temps du passé en espagnol.<br>
+                    <strong>Durée recommandée : 20 minutes</strong>
+                </p>
+
+                <div class="exercise-box" style="background: white;">
+                    <div class="exercise-title">Partie A : Conjugaison (30 points)</div>
+                    
+                    <div class="question">
+                        1. Conjuguez le verbe <strong>decir</strong> au prétérit indefinido (toutes les personnes) :
+                        <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                            <input type="text" placeholder="yo..." style="padding: 8px; border: 2px solid #ddd; border-radius: 5px;">
+                            <input type="text" placeholder="tú..." style="padding: 8px; border: 2px solid #ddd; border-radius: 5px;">
+                            <input type="text" placeholder="él..." style="padding: 8px; border: 2px solid #ddd; border-radius: 5px;">
+                            <input type="text" placeholder="nosotros..." style="padding: 8px; border: 2px solid #ddd; border-radius: 5px;">
+                            <input type="text" placeholder="vosotros..." style="padding: 8px; border: 2px solid #ddd; border-radius: 5px;">
+                            <input type="text" placeholder="ellos..." style="padding: 8px; border: 2px solid #ddd; border-radius: 5px;">
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        2. Mettez ces phrases au plus-que-parfait :
+                        <p>a) Cuando llegué, ellos (salir) <input type="text" style="padding: 5px; border: none; border-bottom: 2px solid #e74c3c; width: 200px;"></p>
+                        <p>b) Yo no (ver) esa película antes <input type="text" style="padding: 5px; border: none; border-bottom: 2px solid #e74c3c; width: 200px;"></p>
+                    </div>
+                </div>
+
+                <div class="exercise-box" style="background: white;">
+                    <div class="exercise-title">Partie B : Choix du temps (40 points)</div>
+                    
+                    <div class="text-box" style="background: #fff;">
+                        <p>Completez avec le pretérito indefinido, l'imparfait ou le plus-que-parfait :</p>
+                        <p style="margin-top: 15px; line-height: 2;">
+                            El año pasado <span class="fill-blank" contenteditable="true">(hacer)</span> un viaje increíble. 
+                            Yo siempre <span class="fill-blank" contenteditable="true">(querer)</span> visitar Perú y finalmente 
+                            <span class="fill-blank" contenteditable="true">(poder)</span> hacerlo. Cuando 
+                            <span class="fill-blank" contenteditable="true">(llegar)</span> a Cusco, 
+                            <span class="fill-blank" contenteditable="true">(estar)</span> agotado porque 
+                            <span class="fill-blank" contenteditable="true">(viajar)</span> durante veinte horas. 
+                            El guía que nos <span class="fill-blank" contenteditable="true">(esperar)</span> 
+                            <span class="fill-blank" contenteditable="true">(ser)</span> muy amable y 
+                            <span class="fill-blank" contenteditable="true">(conocer)</span> bien la historia inca. 
+                            Nosotros ya <span class="fill-blank" contenteditable="true">(ver)</span> fotos de Machu Picchu, 
+                            pero nada <span class="fill-blank" contenteditable="true">(preparar)</span> para la emoción 
+                            que <span class="fill-blank" contenteditable="true">(sentir)</span> al ver la ciudadela en persona.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="exercise-box" style="background: white;">
+                    <div class="exercise-title">Partie C : Traduction (30 points)</div>
+                    <p>Traduisez en espagnol en utilisant le temps approprié :</p>
+                    
+                    <div class="question">
+                        1. Quand j'étais petit, je jouais au football tous les samedis.
+                        <textarea style="width: 100%; margin-top: 10px; padding: 10px; border: 2px solid #ddd; border-radius: 5px;" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        2. Hier, j'ai rencontré Marie qui avait déjà entendu parler de toi.
+                        <textarea style="width: 100%; margin-top: 10px; padding: 10px; border: 2px solid #ddd; border-radius: 5px;" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        3. Ils dormaient quand le téléphone a sonné.
+                        <textarea style="width: 100%; margin-top: 10px; padding: 10px; border: 2px solid #ddd; border-radius: 5px;" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn" onclick="alert('¡Test completado! Revisa tus respuestas con tu profesor.')" style="font-size: 1.3em; padding: 15px 40px;">
+                        Entregar examen 📤
+                    </button>
+                </div>
+            </div>
+
+            <footer>
+                <p>📚 Cuaderno de Español - Nivel Intermedio-Avanzado</p>
+                <p style="margin-top: 10px; font-size: 0.9em;">
+                    "Quien no sabe de dónde viene, no sabe a dónde va"<br>
+                    <em>Celui qui ne sait pas d'où il vient ne sait pas où il va</em>
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Progress bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        };
+
+        // Timer
+        let timeLeft = 1800; // 30 minutes
+        let timerId = setInterval(function() {
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                minutes.toString().padStart(2, '0') + ':' + seconds.toString().padStart(2, '0');
+            if (timeLeft > 0) {
+                timeLeft--;
+            } else {
+                clearInterval(timerId);
+                alert('¡Se acabó el tiempo!');
+            }
+        }, 1000);
+
+        // Selection functions
+        function selectOption(element, blankId, value, isCorrect) {
+            document.getElementById(blankId).textContent = value;
+            document.getElementById(blankId).style.color = isCorrect ? '#27ae60' : '#e74c3c';
+            document.getElementById(blankId).style.borderBottom = '2px solid ' + (isCorrect ? '#27ae60' : '#e74c3c');
+            
+            // Visual feedback
+            element.style.background = isCorrect ? '#27ae60' : '#e74c3c';
+            element.style.color = 'white';
+        }
+
+        function showCorrection(id) {
+            let corr = document.getElementById(id);
+            corr.style.display = corr.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function checkComprension(element, isCorrect) {
+            element.style.background = isCorrect ? '#27ae60' : '#e74c3c';
+            element.style.color = 'white';
+            if(isCorrect) {
+                element.textContent += ' ✓';
+            } else {
+                element.textContent += ' ✗';
+            }
+        }
+
+        // Drag and drop
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.innerText);
+            ev.dataTransfer.setData("id", ev.target.id);
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            let data = ev.dataTransfer.getData("text");
+            let id = ev.dataTransfer.getData("id");
+            let targetText = ev.target.getAttribute('data-match');
+            
+            if (data === targetText || 
+                (id === 'm1' && targetText === 'Il y a deux jours') ||
+                (id === 'm2' && targetText === 'Actuellement') ||
+                (id === 'm3' && targetText === 'Préalablement') ||
+                (id === 'm4' && targetText === 'Dorénavant')) {
+                ev.target.textContent = data;
+                ev.target.style.background = '#27ae60';
+                ev.target.style.color = 'white';
+            } else {
+                ev.target.style.background = '#e74c3c';
+                ev.target.style.color = 'white';
+                setTimeout(() => {
+                    ev.target.style.background = 'white';
+                    ev.target.style.color = 'black';
+                }, 1000);
+            }
+        }
+
+        // Add interactive animations
+        document.querySelectorAll('.section').forEach(section => {
+            section.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(5px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            section.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
